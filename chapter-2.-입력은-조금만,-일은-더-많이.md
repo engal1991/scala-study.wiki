@@ -80,12 +80,12 @@ BigDecimal(1.1) to BigDecimal(10.3) by 3.1 // 1.1 , 4.2 , 7.3
 `pf1 orElse pf2 orElse pf3 orElse ...`등과 같이 Partitial Function을 여러개 연쇄호출 할 수 있다.
 
 ```
-val pf1: PartitialFunction[Any, String] = {case s: String => "YES"}
-val pf2: PartitialFunction[Any, String] = {case d: Double => "YES"}
+val pf1: PartitialFunction[Any, String] = {case s: String => "YES"} // 문자열과만 일치하는 부분함수
+val pf2: PartitialFunction[Any, String] = {case d: Double => "YES"} // 더블과만 일치하는 부분함수
 
-val pf = pf1 orElse pf2
+val pf = pf1 orElse pf2 // 문자열, 더블 모두에 일치하는 새 부분함수를 만듦
 
-def tryPF(x: Any, f: PartitialFunction[Any, String]): String = 
+def tryPF(x: Any, f: PartitialFunction[Any, String]): String =
     try {
         f(x).toString
     } catch {
@@ -107,4 +107,13 @@ List("str", 3.14, 10).foreach(x => {
     println(tryPF(x, pf))
 
 })
+```
+
+# 2.5 메서드 선언
+## 2.5.1 메서드의 기본 인자와 이름 붙은 인자
+```
+case class Point(x: Double = 0.0, y: Double = 0.0) { // 기본 초기값으 지정한 Point 정의
+    def shift(deltax: Double = 0.0, deltay: Double = 0.0) = // 
+        copy (x + deltax, y + deltay)
+}
 ```
