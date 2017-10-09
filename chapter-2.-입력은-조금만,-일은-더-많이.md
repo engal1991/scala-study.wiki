@@ -40,7 +40,7 @@ stockPrice = 200.0
 자바에서 기본 타입이라고 부르는 char, byte, short, int, long, float, double, boolean은 근본적으로 객체와 다르다. 원래 값만 존재한다. 스칼라에서는 이런 타입도 참조 타입과 마찬가지로 실제로 메서드가 있는 객체다.
 
 ```
-class Person(val name: String, var age: int)
+class Person(val name: String, var age: Int)
 
 val p = new Person("Dean Wampler", 29)
 p.name
