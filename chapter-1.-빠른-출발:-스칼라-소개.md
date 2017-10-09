@@ -47,8 +47,11 @@ JVM, 라이브러리, 생산성 도구를 활용하면서도 여전히 빅데이
 
 스칼라는 자바가 제공하는 것 보다 더 강력한 타입 추론을 제공한다. 패턴매칭, for 내장(comprehension)은 코드 크기와 타입 간의 결합을 크게 줄여준다.
 
-# 1.2 스칼라 설치
-- 자바 설치
+# 1.2 스칼라 설치 (mac 기준)
+- 자바 설치 (8 이상)
 - SBT 설치
-- 
-
+  - Homebrew 설치하기
+    - /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+  - brew install sbt@1
+- scala 설치
+  - https://scala-lang.org/download/ 에서 tar 압축 풀기
