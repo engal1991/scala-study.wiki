@@ -76,3 +76,35 @@ BigDecimal(1.1) to BigDecimal(10.3) by 3.1 // 1.1 , 4.2 , 7.3
 
 케이스 절의 하나와 일치하지 않는 값이 부분 함수의 인자로 들어오면 `MatchError` 실행 시점 에러가 발생한다.
 위 에러를 방지하기 위해서는 `isDefinedAt`이라는 메서드를 통해서 확인할 수 있다.
+
+`pf1 orElse pf2 orElse pf3 orElse ...`등과 같이 Partitial Function을 여러개 연쇄호출 할 수 있다.
+
+```
+val pf1: PartitialFunction[Any, String] = {case s: String => "YES"}
+val pf2: PartitialFunction[Any, String] = {case d: Double => "YES"}
+
+val pf = pf1 orElse pf2
+
+def tryPF(x: Any, f: PartitialFunction[Any, String]): String = 
+    try {
+        f(x).toString
+    } catch {
+        case _ : MatchError => "ERROR!!"
+    }
+
+def d(x: Any, f: PartitialFunction[Any, String]) = 
+    f.isDefinedAt(x).toString
+
+List("str", 3.14, 10).foreach(x => {
+
+    println(d(x, pf1))
+    println(tryPF(x, pf1))
+
+    println(d(x, pf2))
+    println(tryPF(x, pf2))
+
+    println(d(x, pf))
+    println(tryPF(x, pf))
+
+})
+```
