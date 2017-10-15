@@ -201,7 +201,20 @@ def doWork(index: Int) = {
     index
 }
 
-(1 to 5) foreach {
-    
+(1 to 5) foreach { index => 
+    val future = Future {
+        doWork(index)
+    }
+
+    future onSuccess {
+        case answer: Int => println(s"Success!! result is $answer")
+    }
+
+    future onFail {
+        case th : Throwable => println(s"Failure!! result is $th")
+    }
 }
+
+sleep(1000)
+println("Finish!!")
 ```
