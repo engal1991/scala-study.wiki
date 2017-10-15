@@ -190,6 +190,7 @@ scala.concurrent.Future API는 암시적 인자를 활용해서 코드에 필요
 Future API는 스칼라가 제공하는 동시성 도구이다.
 ```
 import scala.concurrent.Future
+// 동시 연산을 어떻게 실행할 지 설정한다.
 import scala.concurrent.ExcutionContext.Implicts.global
 
 def sleep(millis: Long) : {
@@ -201,15 +202,19 @@ def doWork(index: Int) = {
     index
 }
 
-(1 to 5) foreach { index => 
+(1 to 5) foreach { index =>
+    // Future.apply에 작업할 내용을 표현하는 익명 함수를 전달하는 factory method.
     val future = Future {
         doWork(index)
     }
 
+    // callback함수 등록. PartialFunction이다.
+    // 성공 시 callback등록
     future onSuccess {
         case answer: Int => println(s"Success!! result is $answer")
     }
 
+    // 실패 시 callback등록
     future onFail {
         case th : Throwable => println(s"Failure!! result is $th")
     }
@@ -218,3 +223,59 @@ def doWork(index: Int) = {
 sleep(1000)
 println("Finish!!")
 ```
+Future 구현 내용
+```
+
+apply[T](body: => T)(implicit executor: EexcutionContext): Future[T]
+
+def onSuccess[U](pf: PartialFunction[T, U])(implicit executor: ExecutionContext)
+def onFail[T](pf: PartialFunction[T, U])(implicit executor: ExecutionContext)
+
+```
+
+implicit 키워드가 선언되어있으면 인자를 컴파일러가 세팅해준다.
+
+- Rule
+  - implicit키워드가 선언되어있고
+  - 현재 영역에서 볼 수 있는 객체일 경우
+
+
+import한 scala.concurrent.ExecutionContext.Implits.global가 ExecutorContext이고, 현재 영역에서 볼 수 있고, implicit 키워드가 선언되어 있으니, ExecutorContext를 지정하지 않아도 컴파일러가 자동으로 세팅해준다.
+
+## 2.5.4 내포된 메서드 정의와 재귀
+메서드 정의도 내포(nest)될 수 있다. 길이가 긴 메서드의 본문을 여러 작은 메서드로 분리할 때 유용하다. 단, 내포된 메서드는 외부에서 보이지 않는다.
+
+```
+def factorial(i: Int): Long = { // fact메서드 리턴타입으로 리턴 타입 지정할 필요 없음
+    def fact(i: Int, accummulator: Long): Long = { // 리턴 타입은 꼭 필요. 
+        if (i <= 1) {
+            accummulator
+        } else {
+            fact(i - 1, i * accummulator)
+        }
+    }
+
+    fact(i, 1)
+}
+
+
+
+(0 to 5) foreach(i => println(factorial(i)))
+```
+fact메서드는 오직 factorial안에서만 사용할 수 있다.
+
+참고) 재귀에 대한 최적화
+jvm과 다른 여러 언어는 재귀를 일반 loop로 변환하는 꼬리 재귀 최적화(tail-call optimization)를 수행하지 않는다.
+재귀는 함수형 프로그래밍의 전형적인 특징이며, 여러 알고리즘을 우아하게 구현할 수 있는강력한 도구이기 때문에, 스칼라 컴파일러는 약간의 제약이 있는 꼬리 재귀 최적화를 직접 수행한다. (하지만 트래펄린 호출이라 불리는 a() -> b() -> a() -> b() ...)는 처리하지 않는다)
+
+꼬리재귀를 제대로 작성했는지 확인하기 위해서는 `@tailrec` 어노테이션을 추가해주면 된다.
+```
+@tailrec
+def fibonaci(i: Int): Long = {
+    if (i <= 1) lL
+    else fibonaci(i - 2) + fibonaci(i - 1) // 자기 자신 호출하고 끝나지 않는다. 꼬리 재귀가 아니다. @tailrec가 선언되어있으므로 에러가 발생한다.
+}
+```
+
+
+
