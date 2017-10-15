@@ -277,5 +277,20 @@ def fibonaci(i: Int): Long = {
 }
 ```
 
+내포함수는 바로 바깥쪽 함수에 전달된 인자를 포함해서 영역 아닌 모든 것을 볼 수 있다.
+```
+def countTo(n : Int) : Unit = {
+
+    def count(i : Int) : Unit = {
+        if (i <= n) { println(i); count(i + 1) } // outer메서드의 파라미터를 참조할 수 있다.
+    }
+    count(1)
+
+}
+```
+
+# 2.6 타입 정보 추론하기
+```
+```
 
 
