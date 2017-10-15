@@ -113,7 +113,16 @@ List("str", 3.14, 10).foreach(x => {
 ## 2.5.1 메서드의 기본 인자와 이름 붙은 인자
 ```
 case class Point(x: Double = 0.0, y: Double = 0.0) { // 기본 초기값으 지정한 Point 정의
-    def shift(deltax: Double = 0.0, deltay: Double = 0.0) = // 
-        copy (x + deltax, y + deltay)
+    def shift(deltax: Double = 0.0, deltay: Double = 0.0) = // 기존 Point로부터 x, y좌표를 변경한 새 Point를 생성한다.
+        copy (x + deltax, y + deltay) // copy : 클래스에 자동으로 생기는 메서드
 }
 ```
+
+참고) copy메서드의 활용
+케이스 클래스의 기존 인스턴스를 복사하면서 일부 필드를 변경해서 새로운 객체를 만들 수 있다. 이 기능은 케이스 클래스가 많은 경우 유용한다.
+```
+val p1 = new Point(x = 3.3, y = 4.4)
+val p2 = p1.copyt(y = 6.6) // p1을 복사하면스 y값을 6.6으로 변경한다.
+```
+
+이름붙은 인자를 사용하면 가독성이 증가한다. ==> 인자가 많은 경우 버그를 방지할 수 있다. (물론 인자가 많지 않게 방지하는 것이 좋다.)
