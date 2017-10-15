@@ -126,3 +126,35 @@ val p2 = p1.copyt(y = 6.6) // p1을 복사하면스 y값을 6.6으로 변경한�
 ```
 
 이름붙은 인자를 사용하면 가독성이 증가한다. ==> 인자가 많은 경우 버그를 방지할 수 있다. (물론 인자가 많지 않게 방지하는 것이 좋다.)
+
+## 2.5.2 인자 목록이 여러개 있는 메서드
+```
+abstract class Shape() {
+
+    /**
+     *  두 인자 목록을 받는다.
+     * 한 인자 목록은 그림을 그릴 때 x, y축 방향으로 이동시킬 오프셋 길이고
+     * 나머지 인자 목록은 앞에서 봤던 함수 인자다.
+     */
+    def draw(offset : Point = Point(0.0, 0.0))(f: String => Unit): Unit = {
+        f(s"draw(offset = $offset), ${this.toString}")
+    }
+
+
+}
+
+case class Circle(center: Point, radius: Double) extends Shape
+case class Rectangle(lowerLeft: Point, height: Double, width: Double) extends Shape
+```
+인자 목록을 둘 이상 사용할 수 있도록 허용해야하는 이유는 무엇일까?
+```
+s.draw(Point(1.0, 2.0))(str => println(s"ShapeDrawingActor: $str"))
+
+==>
+
+s.draw(Point(1.0, 2.0)){
+    str => println(s"ShapeDrawingActor: $str")
+}
+```
+위와 같이 if, for, 메서드 본문 등의 기본 언어 구성 요소에서 사용해온 전형적인 코드 블록과 비슷해보인다. 
+따라서 함수 리터럴이 더 길어질수록 (...) 대신 {...} 를 사용하는 이런 익숙한 'syntactic sugar'가 더 보기 좋다.
