@@ -158,3 +158,50 @@ s.draw(Point(1.0, 2.0)){
 ```
 위와 같이 if, for, 메서드 본문 등의 기본 언어 구성 요소에서 사용해온 전형적인 코드 블록과 비슷해보인다. 
 따라서 함수 리터럴이 더 길어질수록 (...) 대신 {...} 를 사용하는 이런 익숙한 'syntactic sugar'가 더 보기 좋다.
+
+```
+// offset의 기본값을 사용하는 경우라도 첫 인자 목록의 괄호가 필요하다.
+s.draw() {
+    str => println(s"ShapeDrawingActor: $str")
+}
+
+// 자바처럼 draw메서드가 한 인자 목록 안에서 두 인자를 받게하려면 다음과 같이 하면 된다.
+s.draw(Point(1.0, 2.0),
+    str => println(s"ShapeDrawingActor: $str")
+)
+
+// offset의 기본값을 사용하기 위해서는 함수 인자에 이름을 지정해야한다.
+s.draw(f = str => println(s"ShapeDrawingActor: $str"))
+
+
+```
+
+```
+def m1[A](a: A, f: A => String) = f(a)
+def m2[A](a: A)(f: A => String) = f(a)
+
+m1(100, i => s"$i + $1") // ERROR!! missing parameter type
+m2(100, i => s"$i + $1")
+```
+마지막 인자 목록을 암시적 인자를 위해 사용할 수 있다. 
+
+## 2.5.3 Future 맛보기
+scala.concurrent.Future API는 암시적 인자를 활용해서 코드에 필요한 준비 코드를 줄인다. 
+Future API는 스칼라가 제공하는 동시성 도구이다.
+```
+import scala.concurrent.Future
+import scala.concurrent.ExcutionContext.Implicts.global
+
+def sleep(millis: Long) : {
+    Thread.sleep(millis)
+}
+
+def doWork(index: Int) = {
+    sleep((math.random * 1000).Long)
+    index
+}
+
+(1 to 5) foreach {
+    
+}
+```
