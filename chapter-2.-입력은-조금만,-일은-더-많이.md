@@ -295,7 +295,7 @@ val intToStringMap: HashMap[Integer, String] = new HashMap
 val intToStringMap2 = new HashMap[Integer, String]
 ```
 
-*언제 명시적으로 타입을 표기해야하는가?*
+**언제 명시적으로 타입을 표기해야하는가?**
 - 변경 가능한 var나 변경 불가능한 val 선언에서 값을 대입하지 않는 경우
   - ex) `val book: String`, `val count: Int`와 같이 클래스 안에서 추상값을 선언하는 경우
 - 모든 메서드의 매개변수
@@ -308,4 +308,22 @@ val intToStringMap2 = new HashMap[Integer, String]
   - 컴파일러가 추론한 타입이 여러분의 의도보다 더 일반적인 경우
     - ex) Any
 
+오버로딩의 예
+```
+object StringUtilV1 {
+    def joiner(str: String*): String = str.mkString("-")
+    def joiner(strs: List[String]) = joiner(strs: _*) // ERROR!!!
+} 
+
+println(StringUtilV1.joiner(List("Hello", "world!")))
+```
+
+joiner(List)가 joiner(String*)를 호출했고, 따라서 joiner(List)에 반환 타입을 명시해야한다.
+```
+object StringUtilV1 {
+    def joiner(str: String*): String = str.mkString("-")
+    def joiner(strs: List[String]): String = joiner(strs: _*) // 반환 타입을 명시하여 에러 해결.
+} 
+
+```
 
