@@ -291,6 +291,21 @@ def countTo(n : Int) : Unit = {
 
 # 2.6 타입 정보 추론하기
 ```
+val intToStringMap: HashMap[Integer, String] = new HashMap
+val intToStringMap2 = new HashMap[Integer, String]
 ```
+
+*언제 명시적으로 타입을 표기해야하는가?*
+- 변경 가능한 var나 변경 불가능한 val 선언에서 값을 대입하지 않는 경우
+  - ex) `val book: String`, `val count: Int`와 같이 클래스 안에서 추상값을 선언하는 경우
+- 모든 메서드의 매개변수
+  - ex) def method1(i: Int, s: String) = {....}
+- 다음과 같은 메서드 반환 타입의 경우
+  - 메서드 안에서 return을 명시적으로 호출하는 경우
+    - 메서드의 맨 마지막에서 호출된다고 해도 반환 타입을 명시해야 함
+  - 매서드가 재귀적인 경우
+  - 오버로딩한 둘 이상의 메서드가 있고, 그 중 한 메서드가 다른 메서드를 호출하는 경우에, 호출하는 메서드(calling method)에는 반환 타입을 표기해야 함.
+  - 컴파일러가 추론한 타입이 여러분의 의도보다 더 일반적인 경우
+    - ex) Any
 
 
