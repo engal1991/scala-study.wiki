@@ -331,7 +331,29 @@ object StringUtilV1 {
 String다으의 `*`은 인자의 가변인자를 의미한다. 가변인자는 항상 맨 마지막에 위치해야하며 가면 인자는 오직 하나만 허용된다.
 단, List 타입의 인자는 받을 수 없다.
 strs:_*는 컴파일러에 주는 힌트로, strs라는 리스트를 가변딘자 목록(*)으로 다루되, 타입은 알 수 없지만 추론 가능한 타입(:_)을 사용하라는 뜻이다.
+  - str: String* 라고 쓰지 않아도 String 타입을 추론한다
+    - 따라서 두 번째 메서드는 필요 없다. 
 
+```
+def makeList(strings: String*) = { // 경우에 따라 List[Int]가, List[String]이 리턴되므로 공통인 List[Any]가 리턴된다.
+    if (strings.length == 0) {
+        List[0] // List[Int]를 반환하게된다.
+    } else {
+        strings.toList
+    }
+}
+
+var list:List[String] = makeList() // ERROR!!! List(0)타입이 List[String]이 아니기 때문에
+```
+
+
+```
+def double(i: Int) {i * 2} // =을 빠뜨려서 여기서는 리턴형이 Unit이다. =을 빼먹었기 때문에 컴파일러는 프로시저를 선언했다고 간주. (2.11부터 deprecated됨)
+println(double(2)) // 아무것도 출력되지 않는다.
+
+def modifyDouble(i: Int) = {i * 2}
+println(double(2)) // 이제는 4가 리턴된다.
+```
 
 
 
