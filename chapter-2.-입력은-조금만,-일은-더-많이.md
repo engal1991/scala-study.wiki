@@ -477,3 +477,39 @@ multiline 문자열
 \t\t 이스케이프 문자는 동작하지 않아요. 있는 그대로 출력한답니다.
 """
 ```
+위치를 맞추느라 입력했던 공백이 실제 출력에 나오지 않는 경우, `String.stripMargin` 메서드로 해결할 수 있다.
+`|`가 줄의 처음에 나오는 경우, `|`를 포함하여 공백을 모두 제거해준다.
+공백을 추가하고 싶다면 `|` 뒤에 추가한다.
+```
+def hello(name: String) = s"""Welcome!
+ Hello! $name!
+ * (Gratutius star!!)
+ |We're  glad to you're here
+ | Have some extra white space.""".stripMargin
+
+
+hello("LSY");
+
+출력 결과 >> 
+
+Welcome!
+ Hello! LSY!
+ * (Gratutius star!!)
+We're  glad to you're here
+ Have some extra white space.
+```
+
+`stripMargin`의 `|` 대신 다른 문자를 사용하고 싶다면, `stripPrefix`, `stripPostfix`를 사용하면 된다.
+```
+def goodbye(name: String) = 
+ s"""xxxGoodbye, ${name}yyy
+ xxxCome again!yyy""".stripPrefix("xxx").stripPostfix("yyy")
+
+goodbye("LSY")
+
+출력 결과 >> 
+
+Goodbye LSYyyy
+ xxxCome again!
+
+```
