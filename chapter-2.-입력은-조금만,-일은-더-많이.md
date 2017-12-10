@@ -520,3 +520,38 @@ Goodbye LSYyyy
 심벌 리터럴은 작은따옴표 다음에 하나 이상의 숫자, 문자 또는 언더바(_)가 온다. (단, 숫자는 맨 처음에 위치할 수 없다.)
 
 `'id`라는 심벌은, `scala.Symbol("id")`와 동일한 의미이다. 공백을 포함한 심벌을 생서하고 싶다면 `Symbol(" with white space ")`와 같이 Symbol.apply를 이용해야 한다.
+
+## 2.8.7 함수 리터럴
+앞에서 본것처럼, `(i:Int, s: String) => s+i` 는 `Function2[Int, String, String]`타입의 함수 리터럴이다.
+
+함수 타입을 선언할 때에도 리터럴을 이용할 수 있다.
+```
+val f1:(Int, String) => String        = (i, s) => s+i
+var f2:Function2(Int, String, String) = (i, s) => s+i
+```
+
+## 2.8.8 튜플 리터럴
+메서드에서 두개 이상의 값을 반환하고 싶을때가 있다. 
+스칼라에는 N개의 원소를 묶어주는 `TupleN` 클래스가 있다.(1 <= N <= 22) 
+튜플 인스턴스는 변경이 불가능한 1급 계층값이다.  따라서 변수에 대입하거나, 값으로 전달하거나, 메서드에서 반환할 수 있다.
+
+```
+var t1:(Int, String)       = (1, "two")
+var t2:Tuple2(Int, String) = (1, "two")
+```
+
+```
+var t = ("Hello", 1, 2.3)              // 원소가 3개인 Tuple을 생성한다.
+println("Print the whole tuple" + t)
+println("Print the first item" + t._1) // Tuple에서 첫 번째 항목을 가져온다. (1부터 시작한다.)
+println("Print the second item" + t._2)
+println("Print the third item" + t._3)
+
+var (t1, t2, t3) = ("World", "!", 0x22)
+println(t1 + ", " + t2 + ", " + t3)
+
+
+var (t4, t5, t6) = Tuple3("World", "!", 0x22) // Tuple3 '팩토리' 메서드를 이용하여 튜플을 생성한다.
+println(t4 + ", " + t5 + ", " + t6)
+```
+
