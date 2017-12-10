@@ -555,3 +555,53 @@ var (t4, t5, t6) = Tuple3("World", "!", 0x22) // Tuple3 '팩토리' 메서드를
 println(t4 + ", " + t5 + ", " + t6)
 ```
 
+쌍(pair)라고 불리는 원소가 2개인 투플을 정의하는 방법은 여러가지가 있다.
+괄호로 묶는 방법 외에도 화살표 연산자를 이용하거나, 팩토리를 이용할 수 있다.
+```
+(1, one)
+1 -> "one"
+1 → "one"
+Tuple2(1, "one")
+```
+
+## 2.9 Option, Some, None: null 사용 피하기
+null로 인해 NPE문제를 만날 수 있다.
+이를 피하기 위해 스칼라에서는 `Option`이라는 추상 클래스를 제공한다.
+서브클래스로는 다음 값이 있다.
+- Some : 값이 있는 상황
+- None : 값이 없는 상황
+
+```
+val stateCapital = Map(
+"미국" -> "워싱턴"
+, "한국" -> "서울"
+)
+
+println("미국의 수도 : " + stateCapital.get("미국")) // get 결과는 Some("워싱턴")
+println("한국의 수도 : " + stateCapital.get("한국"))
+println("아몰랑의 수도 : " + stateCapital.get("아몰랑"))
+
+println("미국의 수도 : " + stateCapital.get("미국").get)
+println("한국의 수도 : " + stateCapital.get("한국").getOrElse("Oops!!"))
+println("아몰랑의 수도 : " + stateCapital.get("아몰랑").getOrElse("Oops2!!"))
+
+stateCapital.get("아몰랑").get // NoSuchElementException 발생
+
+출력 결과 >>>
+
+미국의 수도 : 워싱턴
+한국의 수도 : 서울
+아몰랑의 수도 : None
+
+미국의 수도 : 워싱턴
+한국의 수도 : 서울
+아몰랑의 수도 : Oops2!!
+
+
+```
+
+Map.get메서드는 Option[T]를 반환한다. 따라서 값이 있는지 확인하는 절차를 생략할 수 없다.(강제했다..?)
+
+
+
+
