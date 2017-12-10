@@ -564,7 +564,7 @@ println(t4 + ", " + t5 + ", " + t6)
 Tuple2(1, "one")
 ```
 
-## 2.9 Option, Some, None: null 사용 피하기
+# 2.9 Option, Some, None: null 사용 피하기
 null로 인해 NPE문제를 만날 수 있다.
 이를 피하기 위해 스칼라에서는 `Option`이라는 추상 클래스를 제공한다.
 서브클래스로는 다음 값이 있다.
