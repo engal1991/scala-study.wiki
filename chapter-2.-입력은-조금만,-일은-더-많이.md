@@ -672,14 +672,14 @@ class MyClass {
 # 2.12 타입과 멤버 임포트 하기
 패키지 안에 있는 선언을 사용하기 위해서는 그 선언을 임포트 해야한다. 임포트 하는 다양한 방법이 있다.
 ```
-import java.awt._ // 
+import java.awt._
 import java.io.File
 import java.io.File._
 import java.util.{Map, HashMap}
 ```
 1. _를 *로 사용할 수 있다. 특정 패키지 안의 모든 타입을 임포트 할 수 있다. (*이 메서드 이름이 될 수 있기 때문에, _로 사용함)
 2. 개별 스칼라나 자바 타입을 임포트 할 수 있다.
-3. java.io.File에서 모든 정적 메서드와 필드를 임포트한다. 자바에서의 `import static java.io.File.*;`과 동일하다. 
+3. java.io.File에서 모든 정적 메서드와 필드를 임포트한다. 자바에서의 `static import java.io.File.*;`과 동일하다. 
 4. 선택 임포트 문
 
 임포트 문은 아무데나 위치할 수 있다. 따라서 임포트한 타입이나 메서드의 가시 영역을 정확히 필요한 곳으로만 한정할 수 있다.
@@ -700,6 +700,17 @@ def stuffWithBigInteger() = {
 
 ```
 
+## 2.12.1 임포트는 상대적적이다.
+```
+import scala.collestion.mutable._
+import collection.immutable._ // scala는 항상 임포트 된다!
+import _root_.scala.collection.parallel._ // 실제 최상위 패키지로부터의 전체 경로이다.
+```
+
+## 2.12.2 패키지 객체
+
+```
+```
 
 
 
