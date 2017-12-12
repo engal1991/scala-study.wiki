@@ -603,5 +603,18 @@ stateCapital.get("아몰랑").get // NoSuchElementException 발생
 Map.get메서드는 Option[T]를 반환한다. 따라서 값이 있는지 확인하는 절차를 생략할 수 없다.(강제했다..?)
 
 
+# 2.10 봉인된 클래스 계층
+사용자가 자신만의 서브클래스를 만들지 못하도록 하기 위해서, `sealed` 키워드를 제공한다.
+Option 클래스는 다음과 같이 정의되어있다.
+```
+sealed abstract Option[+A] {}
+```
+
+sealed 키워드는 모든 서브클래스가 한 파일에 선언되어야한다.
+
+그 외에 사용자가 서브타입을 만들지 못하도록 하기 위해서 `final`로 정의할 수도 있다.
+
+
+
 
 
