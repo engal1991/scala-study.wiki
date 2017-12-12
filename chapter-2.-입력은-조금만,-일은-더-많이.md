@@ -615,6 +615,70 @@ sealed 키워드는 모든 서브클래스가 한 파일에 선언되어야한�
 그 외에 사용자가 서브타입을 만들지 못하도록 하기 위해서 `final`로 정의할 수도 있다.
 
 
+2.11 파일과 이름 공간으로 코드 구조화하기
+스칼라는 이름공간(namespace)에 package를 사용하는 개념을 도입했지만, 좀 많은 유연성을 제공한다.
+- 파일 이름은 타입 이름과 동일할 필요가 없고,
+- 패키지 구조는 디렉토리 구조와 동일할 필요가 없다.
+==> 물리적 위치와 무관한게 package를 정의할 수 있다.
+
+```
+// src/main/scala/a/b/c/package/test.scala
+package com.example.scala
+
+class MyClass {
+}
+
+```
+
+스칼라는 패키지 영역을 구분하기 위해서 블록 구조의 구문을 사용하도록 지원한다. 
+```
+package com {
+  package exmple {
+    package pkg1 {
+      class Class1 { def m = "m1" }
+      class Class2 { def m = "m2" }
+    }
+
+    package pkg2 {
+      class Class3 { def m = "m3"; def makeClass1 = { new pkg1.Class1 } } // 다른 패키지의 클래스는 이렇게 접근하고
+      class Class4 { def m = "m4"; def makeClass2 = { new pkg1.Class2 } }
+    }
+
+    package pkg3.pkg4.pkg5 { // 이렇게도 선언할 수 있고
+      class Class5 { def m = "m5" }
+      class Class6 { def m = "m6" }
+    }
+  }
+}
+
+
+```
+
+별도의 패키지 문을 사용해야하는 경우가 있다.
+```
+package com.example // example에 있는 모든 패키지 수준의 선언을 영역으로 가져온다.
+package mypkg // mypkg에 있는 모든 패키지 수준의 선언을 영역으로 가져온다.
+
+class MyClass {
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
