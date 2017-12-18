@@ -737,7 +737,56 @@ package object json { (3)
 3. package 키워드를 사용하고, 그 뒤에 객체 이름을 넣는다.
 4. 사용자에게 노출 할 멤버를 적절히 정의한다.
 
+# 2.13 추상 타입과 매개벼수화한 타입
+자바의 제네릭과 매우 비슷하다.
+스칼라에서는 *<*, *>*를 메서드 이름에 사용할 수 있기 때문에, 대괄호를 사용한다.
 
+다음은 문자열 리스트를 선언하는 방법이다.
+```
+val strings: List[String] = List("a", "b", "c");
+```
+List[A]와 같은 컬렉션으 경우 타입 매개변수 A에 거의 모든 타입을 끼워넣을 수 있으므로, 이런 기능을 *매개변수 다형성*이라고 한다. List 메서드의 매개변수화한 구현을 모든 A 타이의 인스턴스와 함께 사용할 수 있기때문이다.
+
+타입 시그니처에서 `sealed abstract class List[+A]` 와 같은 선언을 볼 수 있을것이다.
+
+A앞에 있는 +는 타입 B가 타입 A의 서브타입인 경우, List[B]도 List[A]의 서브타입이라는 뜻이다. 이런 경우를 *공변성 타입지정(convariant typing)*이라고 한다.
+어떤 함수 f(list: List[Any])가 있다면, List[String]을 넘겨도 잘 동작해야한다.
+
+만약 타입 매개변수 앞에 -가 있으면 관계가 정반대로 바뀐다.
+선언이 Foo[-A]인 경우, A의 서브타입인 B에 대하여 Foo[B]는 Foo[A]의 슈퍼타입이다. 이런 경우를 *반공변성 타입지정(contravariant typing)*이라고 한다.
+
+스칼라는 추상타입이라는 다른 타입 추상화 방식도 지원한다. 
+
+```
+import jaga.io._
+
+abstract class BulkReader {
+  type In
+  val source: In
+  def read: String // 원본을 읽어서 String으로 반환한다.
+}
+
+class StringBulkReader(val source: String) extends BulkReader {
+  type In: String
+  def read: String = source
+}
+
+class FileBulkReader(val source: File) extends BulkReader {
+  type In = File;
+  def read: String = {
+    val in = new BufferedInputStream(new FileInputStream(source))
+    val numBytes = in.available()
+    val bytes = new Array[Byte](numBytes)
+    in.read(bytes, 0, numBytes)
+    new String(bytes)
+  }
+
+}
+
+println(new StringBulkReader("Hello Scala!").read)
+println(new FileBulkReader(new File("path")).read)
+
+```
 
 
 
