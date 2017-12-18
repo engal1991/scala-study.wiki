@@ -708,9 +708,47 @@ import _root_.scala.collection.parallel._ // 실제 최상위 패키지로부터
 ```
 
 ## 2.12.2 패키지 객체
+json 이라는 최상위 패키지와 JSON이라는 클래스 안에 있는 정적 API 접근 메서드를 통해 사용하 수 있는 가상의 JSON 구문분석 라이브러리를 생각해보자.
+```
+static import com.example.json.JSON.*;
+```
 
+스칼라에서는 적어도 static 키워드는 제거할 수 있다. 하지만 권장하진 않는다. 이 임포트 문 하나로 API 사용자가 필요한 모든 타입과 메서드, 값을 노출시키기 때문이다.
 ```
+import com.example.json._
 ```
+
+스칼라는 패키지의 최상위 영역에 존재하는 특별한 객체는 *패키지 객체*를 제공한다.
+```
+// src/com/example/json/packge.scala (1)
+
+package com.example (2)
+
+package object json { (3)
+
+  class JSONObject {...} (4)
+  
+  def fromString(string:String): JSONObject = {...}
+
+}
+```
+1. 파일 이름은 관례적으로 package.scala이고, 파일 경로는 com.example.json 이다.
+2. 부모 패키지 영역을 선언한다.
+3. package 키워드를 사용하고, 그 뒤에 객체 이름을 넣는다.
+4. 사용자에게 노출 할 멤버를 적절히 정의한다.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
