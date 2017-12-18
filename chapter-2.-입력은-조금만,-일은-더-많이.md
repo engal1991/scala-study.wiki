@@ -761,6 +761,9 @@ A앞에 있는 +는 타입 B가 타입 A의 서브타입인 경우, List[B]도 L
 import jaga.io._
 
 abstract class BulkReader {
+  /*
+   * 추상 멤버 정의
+   */
   type In
   val source: In
   def read: String // 원본을 읽어서 String으로 반환한다.
@@ -787,6 +790,20 @@ println(new StringBulkReader("Hello Scala!").read)
 println(new FileBulkReader(new File("path")).read)
 
 ```
+
+type 필드는 매개변수화한 타입의 타입 매개변수와 비슷하게 작동한다. 다음과 같이 변환할 수 있다.
+```
+abstract class BulkReader[In] {
+  val source: In
+}
+
+class StringBulkReader(val source: String) extends BulkReader[String] {...}
+class FileBulkReader(val source: File) extends BulkReader[File] {...}
+```
+
+매개변수화한 타입 대신 타입 멤버를 사용하는 것의 이점은 무엇일까?
+타입 매개변수가 매개변수화한 타입과 관계가 없는 경우에 가장 잘 들어맞는다.
+타입 멤버는 그 멤버를 둘러싼 타입과 함께 진화하는 경우에 가장 잘 들어맞는다.
 
 
 
