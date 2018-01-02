@@ -64,6 +64,79 @@ case식의 아주 간결한 문법으로 인해 생기는 모호성을 해결하
 
 예를들어 `List.size`에는 괄호가 없다. 따라서 `List(1, 2, 3).size()`로 호출하면 에러가 발생한다. (에러 메시지 : Int does not take parameters)
 
+java.lang.String.length는 `"hello".length`, `"hello".length()` 모두 사용할 수 있다.
+
+이렇게 일관성이 없는 이유는, 스칼라는 정의와 사용이 일치하는 것을 선호하지만, 자바와의 상호 운용성을 위해서 둘 다 사용할 수 있게 하였다.
+
+스칼라 관례상 부수효과와 인자가 없는 메서드는 괄호를 생략한다. 괄호가 있는 경우 부수효과가 있으니 주의하라는 의미를 포함하고있다.
+`-Xlint` 옵션을 사용하면 부수효과가 있는 메서드를 사용할 때 경고 표기를 해준다. (SBT에서도 설정 가능)
+
+```
+def isEven(n: Int) = (n % 2) == 0
+
+List(1, 2, 3, 4) filter isEven foreach println
+
+// 출력값
+2
+4
+```
+위 문장을 축약하는 과정이다.
+```
+List(1, 2, 3, 4).filter((i: Int) => isEven(i)).forEach((i: Int) =>  println)
+List(1, 2, 3, 4).filter(i => isEven(i)).forEach(i => println)
+List(1, 2, 3, 4).filter(isEven).forEach(println)
+List(1, 2, 3, 4) filter isEven foreach println
+```
+제일 축약된 형태가 간결하고 매끄러운 코드를 작성할 수 있다.
+
+# 3.3 우선순위 규칙
+1. 모든 글자
+2. |
+3. ^
+4. &
+5. < >
+6. = !
+7. :
+8. + -
+9. * / %
+10. 다른 모든 특수 문자
+
+```
+2.0 * 4.0 / 3.0 * 5.0
+(((2.0 * 4.0) / 3.0) * 5.0)
+
+13.3333333333
+```
+우선순위에 따라서 두 결과는 같다.
+
+왼쪽으로 결합하는 (left associative) 메서드를 연속적으로 호출하는 경우, 이들은 왼쪽에서 오른쪽 순서로 묶인다.
+다만, 콜론으로 끝나는 경우에는 오른쪽에서 왼쪽 순서로 묶인다.
+
+```
+var list = List('b', 'c', 'd')
+'a' :: list // list.::('a') 와 동일한 의미
+```
+
+# 3.4 도메인 특화 언어
+DSL(domain specific language)는 특정 문제 영역을 위해 만들어진 언어로, 해당 개념을 간결하고 직관적으로 표현하는 것이 목표이다.
+ex. SQL
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
