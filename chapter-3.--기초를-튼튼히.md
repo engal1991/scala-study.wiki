@@ -113,7 +113,7 @@ List(1, 2, 3, 4) filter isEven foreach println
 다만, 콜론으로 끝나는 경우에는 오른쪽에서 왼쪽 순서로 묶인다.
 
 ```
-var list = List('b', 'c', 'd')
+val list = List('b', 'c', 'd')
 'a' :: list // list.::('a') 와 동일한 의미
 ```
 
@@ -121,10 +121,60 @@ var list = List('b', 'c', 'd')
 DSL(domain specific language)는 특정 문제 영역을 위해 만들어진 언어로, 해당 개념을 간결하고 직관적으로 표현하는 것이 목표이다.
 ex. SQL
 
+```
+import org.scalatest.{FunSpec, ShouldMatchers}
 
+class NerdFinderSpec extends FunSpec, with ShouldWatchers {
 
+  describe ("nerd finder")
+    it ("identify nerd from a List") {
+      val actors = List("apple", "banana", "cat")
+      val finder = new NerdFinder(actors)
+      finder.findNerds shouldEqual List("apple", "banana", "cat")
+    }
 
+}
+```
+20장에서 자세히 다루는걸로....
 
+# 3.5 스칼라 if 문
+표면적으로는 자바의 if 문과 비슷하다.
+
+```
+if (2 + 2 == 5) {
+  println("5")
+} else if (2 + 2 == 3) {
+  println("3")
+} else {
+  println("!3 !5")
+}
+```
+
+스칼라는 if문의 결과를 저장할 수 있다. (configFilePath)
+단, 3항 연산자를 지원하지 않는다.
+```
+val configFile = new java.io.File("config.txt")
+
+val configFilePath = if(configFile.exists()){
+  configFile.getAbsolutePath()
+} else {
+  configFile.createNewFile()
+  configFile.getAbsolutePath()
+}
+```
+
+# 3.6 스칼라 for 내장
+다른 제어구조 중 특히 스칼라에서 더 다양한 기능을 제공하는 것을 for 루프다. 스칼라에서는 이를 for 내장(comprehension) 또는 for 식 (expression)이라고 한다.
+
+실제로 내장이라는 말은 함수형 프로그래밍에서 온 것이다. 하나 이상의 컬렉션을 순회하면서 찾아낸것을 이헤하고 새로운 무언가를 계산한다는 생각을 표현한 것이다. 이때 보통은 다른 컬렉션을 만들어낸다.
+
+## 3.6.1 for 루프
+```
+val alphabet = List("a", "b", "c", "d", "e")
+
+for (t <- alphabet) // 향상된 for문과 동일
+  println(t)
+```
 
 
 
